@@ -7,9 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@500&family=Outfit:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geologica:wght@500..800&family=JetBrains+Mono:wght@500&family=Onest:wght@400..700&display=swap"
       rel="stylesheet"
     />
+    <!-- Bootstrap нужен только для секции «Вопросы и ответы» -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -25,10 +26,12 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="logo" href="#hero" aria-label="PulseTrain на главную">
-          <span class="logo-mark" aria-hidden="true">⚡</span>
+          <span class="logo-mark" aria-hidden="true"></span>
           PulseTrain
         </a>
         <nav class="site-nav" aria-label="Основное меню">
+          <!-- Кнопка меню на узких экранах: список открывается через :checked, без JS -->
+          <input class="nav-toggle" id="navToggle" type="checkbox" aria-label="Открыть меню" />
           <ul>
             <li><a href="#hero">О продукте</a></li>
             <li><a href="#programs">Программы</a></li>
@@ -42,7 +45,7 @@
     </header>
 
     <main>
-      <!-- 1–2. Hero: фон, h1, назначение -->
+      <!-- 2. Информация о товаре: фон, h1, назначение -->
       <section class="hero" id="hero">
         <div class="hero-content">
           <p class="hero-badge">Персональный фитнес · без перегруза</p>
@@ -58,9 +61,9 @@
         </div>
       </section>
 
-      <!-- 3. Категории / карточки -->
+      <!-- 3. Категории с карточками -->
       <section class="section" id="programs">
-        <div class="section-head container">
+        <div class="section-head">
           <p class="section-kicker">Каталог</p>
           <h2 class="section-title">Программы под ваш ритм</h2>
           <p class="section-desc">
@@ -68,94 +71,108 @@
           </p>
         </div>
         <div class="programs-grid">
-          <article class="program-card">
-            <div class="program-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80"
-                alt="Силовая зона в тренажёрном зале"
-                width="800"
-                height="500"
-              />
-            </div>
-            <div class="program-card__body">
-              <span class="program-card__label">Сила</span>
-              <h3 class="program-card__title">База + штанга</h3>
-              <p class="program-card__text">
-                Три полноценных дня в неделю: присед, жим, тяга. Подходит, если хотите уверенно освоить классику
-                и набрать силу.
-              </p>
-              <p class="program-card__meta">Интенсивность умеренная · 45–60 мин</p>
-            </div>
-          </article>
+          <div class="program-category">
+            <h3 class="program-category__title">Сила и выносливость</h3>
+            <div class="program-category__cards">
+              <article class="program-card program-card--strength">
+                <div class="program-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80"
+                    alt="Атлет поднимает штангу в становой тяге"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="program-card__body">
+                  <span class="program-card__label">Сила</span>
+                  <h4 class="program-card__title">База + штанга</h4>
+                  <p class="program-card__text">
+                    Три полноценных дня в неделю: присед, жим, тяга. Подходит, если хотите уверенно освоить классику
+                    и набрать силу.
+                  </p>
+                  <p class="program-card__meta">Интенсивность умеренная · 45–60 мин</p>
+                </div>
+              </article>
 
-          <article class="program-card">
-            <div class="program-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80"
-                alt="Функциональная тренировка с гирей"
-                width="800"
-                height="500"
-              />
+              <article class="program-card program-card--hiit">
+                <div class="program-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80"
+                    alt="Отжимания на упорах под контролем тренера"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="program-card__body">
+                  <span class="program-card__label">HIIT</span>
+                  <h4 class="program-card__title">Пульс и выносливость</h4>
+                  <p class="program-card__text">
+                    Короткие раунды, контроль ЧСС, быстрый эффект «сжал и отпустил». Идеально при дефиците времени.
+                  </p>
+                  <p class="program-card__meta">20–30 мин · без зала</p>
+                </div>
+              </article>
             </div>
-            <div class="program-card__body">
-              <span class="program-card__label">HIIT</span>
-              <h3 class="program-card__title">Пульс и выносливость</h3>
-              <p class="program-card__text">
-                Короткие раунды, контроль ЧСС, быстрый эффект «сжал и отпустил». Идеально при дефиците времени.
-              </p>
-              <p class="program-card__meta">20–30 мин · без зала</p>
-            </div>
-          </article>
+          </div>
 
-          <article class="program-card">
-            <div class="program-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80"
-                alt="Занятие йогой и растяжкой"
-                width="800"
-                height="500"
-              />
-            </div>
-            <div class="program-card__body">
-              <span class="program-card__label">Мобилити</span>
-              <h3 class="program-card__title">Тело без скрипов</h3>
-              <p class="program-card__text">
-                Разминки, мобилизация суставов и лёгкая растяжка после силы. Снижает риск травм и улучшает
-                амплитуду.
-              </p>
-              <p class="program-card__meta">Ежедневные мини-сессии</p>
-            </div>
-          </article>
+          <div class="program-category">
+            <h3 class="program-category__title">Мобильность и восстановление</h3>
+            <div class="program-category__cards">
+              <article class="program-card program-card--mobility">
+                <div class="program-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80"
+                    alt="Растяжка в выпаде на фоне заката"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="program-card__body">
+                  <span class="program-card__label">Мобилити</span>
+                  <h4 class="program-card__title">Тело без скрипов</h4>
+                  <p class="program-card__text">
+                    Разминки, мобилизация суставов и лёгкая растяжка после силы. Снижает риск травм и улучшает
+                    амплитуду.
+                  </p>
+                  <p class="program-card__meta">Ежедневные мини-сессии</p>
+                </div>
+              </article>
 
-          <article class="program-card">
-            <div class="program-card__media">
-              <img
-                src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=800&q=80"
-                alt="Йога-мат и расслабление"
-                width="800"
-                height="500"
-              />
+              <article class="program-card program-card--recovery">
+                <div class="program-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=800&q=80"
+                    alt="Спортсмен отдыхает, сидя на медболе"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="program-card__body">
+                  <span class="program-card__label">Recovery</span>
+                  <h4 class="program-card__title">Восстановление</h4>
+                  <p class="program-card__text">
+                    Дыхание, лёгкий пилатес и гигиена сна в одном треке. Чтобы стресс не съедал прогресс.
+                  </p>
+                  <p class="program-card__meta">Низкая нагрузка</p>
+                </div>
+              </article>
             </div>
-            <div class="program-card__body">
-              <span class="program-card__label">Recovery</span>
-              <h3 class="program-card__title">Восстановление</h3>
-              <p class="program-card__text">
-                Дыхание, лёгкий пилатес и сон-хигиена в одном треке. Чтобы прогресс не съедал стресс.
-              </p>
-              <p class="program-card__meta">Низкая нагрузка</p>
-            </div>
-          </article>
+          </div>
         </div>
       </section>
 
       <!-- 4. Таблица -->
       <section class="section" id="compare">
-        <div class="section-head container">
+        <div class="section-head">
           <p class="section-kicker">Сравнение</p>
-          <h2 class="section-title">Тарифы PulseTrain</h2>
+          <h2 class="section-title" id="compareTitle">Тарифы PulseTrain</h2>
           <p class="section-desc">Собрали ключевые отличия в одной таблице — без маркетинговой «воды».</p>
         </div>
-        <div class="compare-wrap">
+        <div class="compare-wrap" role="region" aria-labelledby="compareTitle" tabindex="0">
           <table class="compare-table">
             <thead>
               <tr>
@@ -197,14 +214,14 @@
 
       <!-- 5. Видео YouTube -->
       <section class="section video-section" id="video">
-        <div class="section-head container">
+        <div class="section-head">
           <p class="section-kicker">Эфир</p>
           <h2 class="section-title">Как выглядит тренировка</h2>
-          <p class="section-desc">Короткий фрагмент full-body с акцентом на технику — для понимания формата.</p>
+          <p class="section-desc">Домашняя тренировка на всё тело за 15 минут — для понимания формата.</p>
         </div>
         <div class="video-frame">
           <iframe
-            src="https://www.youtube.com/embed/UBMk30rjy0o"
+            src="https://www.youtube.com/embed/0WpPi3jmDzk"
             title="Пример тренировки на YouTube"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -214,25 +231,25 @@
         </div>
       </section>
 
-      <!-- 6. FAQ — только Bootstrap -->
+      <!-- 6. Вопросы и ответы: Bootstrap используется только в этой секции -->
       <section class="section" id="faq">
-        <div class="section-head container">
+        <div class="section-head">
           <p class="section-kicker">FAQ</p>
           <h2 class="section-title">Вопросы и ответы</h2>
-          <p class="section-desc">Раздел свёрстан на компонентах Bootstrap — аккордеон и вспомогательная карточка.</p>
+          <p class="section-desc">О чём чаще всего спрашивают перед стартом: зал, планы и подписка.</p>
         </div>
 
         <div class="faq-bootstrap-scope">
-          <div id="faqTips" class="carousel slide mb-4" data-bs-ride="carousel">
+          <div id="faqTips" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel">
             <div class="carousel-inner rounded-3 overflow-hidden border border-secondary">
               <div class="carousel-item active">
-                <div class="bg-dark text-light p-4 p-md-5">
+                <div class="bg-dark text-light h-100 px-5 py-4 py-md-5">
                   <p class="small text-info text-uppercase mb-1">Совет дня</p>
-                  <p class="mb-0">Перед силовым блоком проверьте разминку 8–12 минут — так стабильнее присед и меньше риск поясницы.</p>
+                  <p class="mb-0">Перед силовым блоком проверьте разминку 8–12 минут — так стабильнее присед и меньше риск для поясницы.</p>
                 </div>
               </div>
               <div class="carousel-item">
-                <div class="bg-dark text-light p-4 p-md-5">
+                <div class="bg-dark text-light h-100 px-5 py-4 py-md-5">
                   <p class="small text-info text-uppercase mb-1">Recovery</p>
                   <p class="mb-0">Спите 7+ часов — без сна прогресс по весам почти всегда «залипает» на плато.</p>
                 </div>
@@ -273,7 +290,7 @@
 
           <div class="accordion" id="faqAccordion">
             <div class="accordion-item">
-              <h2 class="accordion-header">
+              <h3 class="accordion-header">
                 <button
                   class="accordion-button"
                   type="button"
@@ -284,7 +301,7 @@
                 >
                   Нужен ли зал и абонемент?
                 </button>
-              </h2>
+              </h3>
               <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                 <div class="accordion-body">
                   Нет обязательного зала: есть треки с весом тела и минимальным инвентарём (резинки, гиря). Для
@@ -293,7 +310,7 @@
               </div>
             </div>
             <div class="accordion-item">
-              <h2 class="accordion-header">
+              <h3 class="accordion-header">
                 <button
                   class="accordion-button collapsed"
                   type="button"
@@ -304,7 +321,7 @@
                 >
                   Как часто обновляются планы?
                 </button>
-              </h2>
+              </h3>
               <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                 <div class="accordion-body">
                   Базовые циклы — каждые 6–8 недель с плавной прогрессией. Тариф Pro получает новые микро-циклы и
@@ -313,7 +330,7 @@
               </div>
             </div>
             <div class="accordion-item">
-              <h2 class="accordion-header">
+              <h3 class="accordion-header">
                 <button
                   class="accordion-button collapsed"
                   type="button"
@@ -324,7 +341,7 @@
                 >
                   Можно ли заморозить подписку?
                 </button>
-              </h2>
+              </h3>
               <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                 <div class="accordion-body">
                   Да, до 30 дней в году для тарифов Pro и Team — на случай отпуска или восстановления после
@@ -333,37 +350,37 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Модальное окно Bootstrap (по ТЗ разрешено в секции FAQ) -->
-      <div class="faq-bootstrap-scope text-center pb-4">
-        <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#bonusModal">
-          Бонус для новых клиентов
-        </button>
-        <div class="modal fade" id="bonusModal" tabindex="-1" aria-labelledby="bonusModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content bg-dark text-light border-secondary">
-              <div class="modal-header border-secondary">
-                <h2 class="modal-title fs-5" id="bonusModalLabel">Пробная неделя Pro</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
-              </div>
-              <div class="modal-body">
-                Оставьте заявку в форме ниже и укажите тариф <strong>Pro</strong> — менеджер активирует 7 дней
-                полного доступа.
-              </div>
-              <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Понял</button>
-                <a class="btn btn-primary" href="#contact">К форме</a>
+          <div class="text-center mt-4">
+            <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#bonusModal">
+              Бонус для новых клиентов
+            </button>
+          </div>
+
+          <div class="modal fade" id="bonusModal" tabindex="-1" aria-labelledby="bonusModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content bg-dark text-light border-secondary">
+                <div class="modal-header border-secondary">
+                  <h3 class="modal-title fs-5" id="bonusModalLabel">Пробная неделя Pro</h3>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                  Оставьте заявку в форме ниже и укажите тариф <strong>Pro</strong> — менеджер активирует 7 дней
+                  полного доступа.
+                </div>
+                <div class="modal-footer border-secondary">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Понял</button>
+                  <a class="btn btn-primary" href="#contact" data-bs-dismiss="modal" data-bs-target="#bonusModal">К форме</a>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- 7. Форма -->
       <section class="section contact-section" id="contact">
-        <div class="section-head container">
+        <div class="section-head">
           <p class="section-kicker">Контакт</p>
           <h2 class="section-title">Связаться с нами</h2>
           <p class="section-desc">Заявка на подбор программы или вопрос по тарифам — ответим в течение рабочего дня.</p>
@@ -399,28 +416,29 @@
               <label for="agree">Согласен с обработкой данных и получением ответа на указанный email.</label>
             </div>
             <button class="landing-btn landing-btn--primary" type="submit">Отправить</button>
+            <p class="form-status" role="status"></p>
           </form>
           <aside class="contact-aside">
             <h3>Почему пишут нам</h3>
-            <p style="color: var(--text-muted); margin: 0 0 1rem">
+            <p class="contact-aside__text">
               Подбор нагрузки, разбор техники по видео, связка с пульсометром — без бесконечных PDF и таблиц в
               Excel.
             </p>
-            <p style="font-family: var(--font-accent); font-size: 0.85rem; color: var(--accent); opacity: 0.7; margin: 0">
-              response_time: &lt; 24h · UTC+3
-            </p>
+            <p class="contact-aside__meta">response_time: &lt; 24h · UTC+3</p>
           </aside>
         </div>
       </section>
     </main>
 
+    <!-- 8. Footer -->
     <footer class="site-footer">
       <div class="footer-inner">
         <span class="footer-brand">PulseTrain</span>
+        <p class="footer-copy">© PulseTrain. Учебный макет лендинга.</p>
         <ul class="socials" aria-label="Соцсети">
           <li>
             <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.12a.506.506 0 0 1 .171.186c.015.063.023.14.02.235-.004.18-.028.39-.068.664-.386 2.38-2.05 8-2.88 10,.76-2.38 1.5-4.44 1.5-4.44s.09.52.25.754c.16.234.41.293.41.293l1.76-1.1s.82.51 1.04.64c.03.02.05.04.06.07.01.04-.01.09-.06.14-.09.1-.26.28-.53.5-.46.4-1.33 1.16-1.95 1.7-.65.56-1.27 1.02-1.68 1.3-.42.29-.72.44-.9.41-.18-.03-.12-.21-.03-.41.09-.2.22-.51.37-.87.29-.78.67-1.93.91-2.62.1-.3.18-.55.18-.75 0-.24-.08-.34-.25-.34h-1.3c-1.1 0-1.07.07-1.64-.18-.57-.25-.88-1.02-.88-1.02l-1.52-1.98s-.29-.38-.86-.42c-.57-.04-.78.04-1.03.14-.25.1-.43.26-.43.26l.97 2.06s-.5-.24-.78-.38c-.28-.14-.5-.22-.78-.22z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             </a>
           </li>
           <li>
@@ -434,7 +452,6 @@
             </a>
           </li>
         </ul>
-        <p class="footer-copy">© PulseTrain. Учебный макет лендинга. Иконки — обобщённые SVG.</p>
       </div>
     </footer>
 
@@ -452,6 +469,33 @@
         }
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
+
+        // Меню на узких экранах закрывается после выбора пункта
+        var navToggle = document.getElementById("navToggle");
+        document.querySelector(".site-nav ul").addEventListener("click", function (event) {
+          if (event.target.closest("a")) navToggle.checked = false;
+        });
+
+        // «К форме» в модальном окне: Bootstrap закрывает окно, после этого прокручиваем к форме
+        var bonusModal = document.getElementById("bonusModal");
+        bonusModal.querySelector('a[href="#contact"]').addEventListener("click", function () {
+          bonusModal.addEventListener(
+            "hidden.bs.modal",
+            function () {
+              document.getElementById("contact").scrollIntoView();
+            },
+            { once: true }
+          );
+        });
+
+        // Сервера у учебного проекта нет, поэтому вместо отправки показываем сообщение
+        var form = document.querySelector(".contact-form");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          form.reset();
+          form.querySelector(".form-status").textContent =
+            "Спасибо! Форма заполнена верно. Это учебный проект, поэтому заявка никуда не отправлена.";
+        });
       })();
     </script>
   </body>
