@@ -722,6 +722,32 @@ textarea {
   border: 0;
 }
 
+/* Превью вместо плеера, когда страница открыта как файл */
+.video-preview:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.video-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+  transition: filter var(--transition);
+}
+
+.video-preview:hover img {
+  filter: brightness(0.8);
+}
+
+.video-preview .landing-btn {
+  position: relative;
+}
+
 /* ========== FAQ — Bootstrap только внутри .faq-bootstrap-scope ========== */
 .faq-bootstrap-scope {
   max-width: 720px;

@@ -216,18 +216,29 @@
       <section class="section video-section" id="video">
         <div class="section-head">
           <p class="section-kicker">Эфир</p>
-          <h2 class="section-title">Как выглядит тренировка</h2>
-          <p class="section-desc">Домашняя тренировка на всё тело за 15 минут — для понимания формата.</p>
+          <h2 class="section-title">Музыка для тренировки</h2>
+          <p class="section-desc">AMBIENT MUSIC TO WORKOUT — ровный фон, чтобы держать темп дома и в зале.</p>
         </div>
         <div class="video-frame">
           <iframe
-            src="https://www.youtube.com/embed/0WpPi3jmDzk"
-            title="Пример тренировки на YouTube"
+            src="https://www.youtube.com/embed/pwGoCs6RDU0"
+            title="AMBIENT MUSIC TO WORKOUT — видео на YouTube"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
+          <!-- Появляется вместо плеера, если страницу открыли как файл: там YouTube выдаёт ошибку 153 -->
+          <a
+            class="video-preview"
+            href="https://www.youtube.com/watch?v=pwGoCs6RDU0"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <img src="https://i.ytimg.com/vi/pwGoCs6RDU0/sddefault.jpg" alt="" loading="lazy" />
+            <span class="landing-btn landing-btn--primary">Смотреть на YouTube</span>
+          </a>
         </div>
       </section>
 
@@ -487,6 +498,12 @@
             { once: true }
           );
         });
+
+        // Страница открыта как файл: плеер YouTube там не работает, показываем превью со ссылкой
+        if (location.protocol === "file:") {
+          document.querySelector(".video-frame iframe").remove();
+          document.querySelector(".video-preview").hidden = false;
+        }
 
         // Сервера у учебного проекта нет, поэтому вместо отправки показываем сообщение
         var form = document.querySelector(".contact-form");
