@@ -4,6 +4,8 @@
   --bg-deep: #0d0d12;
   --bg-panel: #16161f;
   --bg-card: #1c1c28;
+  --tint-cyan: rgba(65, 209, 255, 0.08);
+  --tint-violet: rgba(189, 52, 254, 0.09);
   --accent: #41d1ff;
   --accent-2: #bd34fe;
   --accent-2-soft: #d17dff;
@@ -19,6 +21,7 @@
   --font-accent: "JetBrains Mono", ui-monospace, monospace;
   --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   --container: min(1120px, 92vw);
+  --container-narrow: 900px;
 }
 
 *,
@@ -459,6 +462,15 @@ textarea {
   position: relative;
 }
 
+/* Секции чередуются: цветной фон, обычный тёмный, снова цветной */
+.section--cyan {
+  background: var(--tint-cyan);
+}
+
+.section--violet {
+  background: var(--tint-violet);
+}
+
 .section-head {
   text-align: center;
   text-wrap: balance;
@@ -471,7 +483,7 @@ textarea {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--accent-2);
+  color: var(--accent-2-soft);
   opacity: 0.8;
   margin: 0 0 0.5rem;
 }
@@ -704,7 +716,7 @@ textarea {
 
 /* ========== Видео ========== */
 .video-section .video-frame {
-  max-width: 900px;
+  max-width: var(--container-narrow);
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -722,39 +734,12 @@ textarea {
   border: 0;
 }
 
-/* Превью вместо плеера, когда страница открыта как файл */
-.video-preview:not([hidden]) {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.video-preview img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.6);
-  transition: filter var(--transition);
-}
-
-.video-preview:hover img {
-  filter: brightness(0.8);
-}
-
-.video-preview .landing-btn {
-  position: relative;
-}
-
 /* ========== FAQ — Bootstrap только внутри .faq-bootstrap-scope ========== */
 .faq-bootstrap-scope {
-  max-width: 720px;
-  /* Палитра Bootstrap → палитра сайта: bg-dark, border-secondary, text-info */
+  max-width: var(--container-narrow);
+  /* Палитра Bootstrap → палитра сайта: bg-dark, border-secondary */
   --bs-dark-rgb: 22, 22, 31;
   --bs-secondary-rgb: 41, 41, 49;
-  --bs-info-rgb: 65, 209, 255;
   --bs-border-radius: var(--radius);
   --bs-border-radius-lg: var(--radius);
 }
@@ -784,34 +769,6 @@ textarea {
   box-shadow: none;
 }
 
-.faq-bootstrap-scope .card {
-  background: var(--bg-panel);
-  border-color: var(--border);
-  color: var(--text-muted);
-}
-
-.faq-bootstrap-scope .card-title {
-  color: var(--text);
-  font-family: var(--font-display);
-}
-
-/* Слайды лежат в одной ячейке grid, поэтому высота карусели не скачет при их смене */
-.faq-bootstrap-scope .carousel-inner {
-  display: grid;
-}
-
-.faq-bootstrap-scope .carousel-item {
-  display: block;
-  grid-area: 1 / 1;
-  margin-right: 0;
-}
-
-/* Стрелки карусели не заходят на текст слайда */
-.faq-bootstrap-scope .carousel-control-prev,
-.faq-bootstrap-scope .carousel-control-next {
-  width: 3rem;
-}
-
 .faq-bootstrap-scope .btn-primary {
   --bs-btn-color: #0a0a0f;
   --bs-btn-bg: var(--accent);
@@ -825,10 +782,6 @@ textarea {
 }
 
 /* ========== Форма ========== */
-.contact-section {
-  background: linear-gradient(180deg, transparent, rgba(28, 28, 40, 0.4));
-}
-
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -993,7 +946,6 @@ textarea {
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 2.5rem 0;
-  margin-top: 2rem;
   position: relative;
 }
 

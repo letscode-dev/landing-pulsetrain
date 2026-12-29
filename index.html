@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PulseTrain — тренировки нового поколения</title>
+    <link rel="icon" href="favicon/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -62,7 +64,7 @@
       </section>
 
       <!-- 3. Категории с карточками -->
-      <section class="section" id="programs">
+      <section class="section section--cyan" id="programs">
         <div class="section-head">
           <p class="section-kicker">Каталог</p>
           <h2 class="section-title">Программы под ваш ритм</h2>
@@ -213,7 +215,7 @@
       </section>
 
       <!-- 5. Видео YouTube -->
-      <section class="section video-section" id="video">
+      <section class="section section--violet video-section" id="video">
         <div class="section-head">
           <p class="section-kicker">Эфир</p>
           <h2 class="section-title">Музыка для тренировки</h2>
@@ -221,24 +223,14 @@
         </div>
         <div class="video-frame">
           <iframe
-            src="https://www.youtube.com/embed/pwGoCs6RDU0"
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/pwGoCs6RDU0?si=3FSOJq8-9ZjaYyDd"
             title="AMBIENT MUSIC TO WORKOUT — видео на YouTube"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
           ></iframe>
-          <!-- Появляется вместо плеера, если страницу открыли как файл: там YouTube выдаёт ошибку 153 -->
-          <a
-            class="video-preview"
-            href="https://www.youtube.com/watch?v=pwGoCs6RDU0"
-            target="_blank"
-            rel="noopener noreferrer"
-            hidden
-          >
-            <img src="https://i.ytimg.com/vi/pwGoCs6RDU0/sddefault.jpg" alt="" loading="lazy" />
-            <span class="landing-btn landing-btn--primary">Смотреть на YouTube</span>
-          </a>
         </div>
       </section>
 
@@ -251,54 +243,6 @@
         </div>
 
         <div class="faq-bootstrap-scope">
-          <div id="faqTips" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel">
-            <div class="carousel-inner rounded-3 overflow-hidden border border-secondary">
-              <div class="carousel-item active">
-                <div class="bg-dark text-light h-100 px-5 py-4 py-md-5">
-                  <p class="small text-info text-uppercase mb-1">Совет дня</p>
-                  <p class="mb-0">Перед силовым блоком проверьте разминку 8–12 минут — так стабильнее присед и меньше риск для поясницы.</p>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="bg-dark text-light h-100 px-5 py-4 py-md-5">
-                  <p class="small text-info text-uppercase mb-1">Recovery</p>
-                  <p class="mb-0">Спите 7+ часов — без сна прогресс по весам почти всегда «залипает» на плато.</p>
-                </div>
-              </div>
-            </div>
-            <button
-              class="carousel-control-prev"
-              type="button"
-              data-bs-target="#faqTips"
-              data-bs-slide="prev"
-              aria-label="Предыдущий слайд"
-            >
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            </button>
-            <button
-              class="carousel-control-next"
-              type="button"
-              data-bs-target="#faqTips"
-              data-bs-slide="next"
-              aria-label="Следующий слайд"
-            >
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-
-          <div class="row g-3 mb-4">
-            <div class="col-12">
-              <div class="card border-secondary">
-                <div class="card-body py-3 px-4">
-                  <h3 class="card-title h5 mb-2">Подсказка</h3>
-                  <p class="card-text small mb-0">
-                    Если не нашли ответ — напишите в форме ниже: подберём программу под ваш уровень и инвентарь.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="accordion" id="faqAccordion">
             <div class="accordion-item">
               <h3 class="accordion-header">
@@ -390,7 +334,7 @@
       </section>
 
       <!-- 7. Форма -->
-      <section class="section contact-section" id="contact">
+      <section class="section section--cyan" id="contact">
         <div class="section-head">
           <p class="section-kicker">Контакт</p>
           <h2 class="section-title">Связаться с нами</h2>
@@ -498,12 +442,6 @@
             { once: true }
           );
         });
-
-        // Страница открыта как файл: плеер YouTube там не работает, показываем превью со ссылкой
-        if (location.protocol === "file:") {
-          document.querySelector(".video-frame iframe").remove();
-          document.querySelector(".video-preview").hidden = false;
-        }
 
         // Сервера у учебного проекта нет, поэтому вместо отправки показываем сообщение
         var form = document.querySelector(".contact-form");
